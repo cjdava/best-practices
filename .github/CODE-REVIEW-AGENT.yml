@@ -1,0 +1,31 @@
+---
+name: Code Review Agent
+description: |
+  This agent performs automated code reviews for .NET projects. It reads the best practices checklist from the code-peer-review.md file in the best-practices repository and reviews all C# code in pull requests for compliance. The agent checks for naming conventions, exception handling, null reference safety, logging, controller best practices, dependency injection, unit testing, code cleanliness, and pull request expectations.
+---
+
+# Code Review Agent
+
+## What this agent does
+
+- Fetches the latest [code-peer-review.md](https://github.com/cjdava/best-practices/blob/main/code-review/best-practices/code-peer-review.md) best practices checklist.
+- Scans all C# source files in the repository during pull requests.
+- Reviews code for:
+  - Naming conventions
+  - Exception handling
+  - Null reference safety
+  - Logging best practices
+  - Controller best practices
+  - Dependency injection
+  - Unit testing
+  - Code cleanliness
+  - Pull request expectations
+- Comments on pull requests with suggestions or warnings when code does not comply with the checklist.
+
+## Usage
+
+This agent is triggered automatically on pull requests. It uses the latest standards from the best-practices repository to ensure code quality and consistency across all .NET services.
+
+## Checklist Reference
+
+- [PE IT Engineering Standards (POC) - code-peer-review.md](https://github.com/cjdava/best-practices/blob/main/code-review/best-practices/code-peer-review.md)
