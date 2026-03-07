@@ -1,11 +1,26 @@
 # PE IT Engineering Standards (POC)
-Version: 1.0.0
-Scope: Private Equity IT (.NET Services)
 
-This document defines simple, enforceable engineering standards
-for PE IT services as part of the AI-assisted code review POC.
+Version: 1.1.0
+Scope: IT (.NET Services)
 
-These rules prioritize clarity, consistency, and maintainability.
+This document defines enforceable engineering standards for IT services as part of the AI-assisted code review POC.
+
+These rules prioritize clarity, consistency, maintainability, and runtime safety.
+
+---
+
+# Severity Levels
+
+Each rule includes a **severity classification**.
+
+| Severity | Meaning                                               |
+| -------- | ----------------------------------------------------- |
+| CRITICAL | Must never occur. Causes immediate review failure.    |
+| HIGH     | Serious engineering violation. Causes review failure. |
+| MEDIUM   | Improvement recommended but does not block merge.     |
+| LOW      | Style or maintainability suggestion.                  |
+
+The AI review pipeline uses these severities to determine whether the pull request should fail.
 
 ---
 
@@ -13,53 +28,66 @@ These rules prioritize clarity, consistency, and maintainability.
 
 ## 1.1 Interfaces
 
-- All interfaces must start with the letter `I`.
+Severity: LOW
+
+All interfaces must start with the letter `I`.
 
 Correct:
-- IOrderService
-- IProcessHandler
+
+* IOrderService
+* IProcessHandler
 
 Incorrect:
-- OrderService (if interface)
+
+* OrderService (if interface)
 
 ---
 
 ## 1.2 Classes
 
-- Class names must use PascalCase.
-- Class names must clearly describe responsibility.
-- Avoid generic names like `Helper`, `Manager`, or `Processor`.
+Severity: MEDIUM
+
+* Class names must use PascalCase.
+* Class names should clearly describe responsibility.
+* Avoid generic names such as `Helper`, `Manager`, or `Processor`.
 
 ---
 
 ## 1.3 Methods
 
-- Public and protected methods must use PascalCase.
-- Private methods must use camelCase.
-- Method names must describe behavior.
-- Avoid ambiguous names like `HandleData()` or `Process()` without context.
+Severity: MEDIUM
+
+* Public and protected methods must use PascalCase.
+* Private methods must use camelCase.
+* Method names must clearly describe behavior.
+* Avoid ambiguous names such as `HandleData()` or `Process()` without context.
 
 Examples:
 
 Public:
-- CreateOrder()
-- ValidateRequest()
+
+* CreateOrder()
+* ValidateRequest()
 
 Private:
-- validateInput()
-- mapToDomain()
+
+* validateInput()
+* mapToDomain()
 
 ---
 
 ## 1.4 Variables
 
-- Variables must use camelCase.
-- Avoid single-letter variable names (except in loops).
-- Boolean variables should be prefixed with `is`, `has`, or `can`.
+Severity: LOW
+
+* Variables must use camelCase.
+* Avoid single-letter variable names (except in loops).
+* Boolean variables should be prefixed with `is`, `has`, or `can`.
 
 Example:
-- isActive
-- hasPermission
+
+* isActive
+* hasPermission
 
 ---
 
@@ -67,9 +95,13 @@ Example:
 
 ## 2.1 No Silent Catch Blocks
 
+Severity: HIGH
+
 Empty catch blocks are not allowed.
 
 Incorrect:
+
+```
 try
 {
     // logic
@@ -77,6 +109,7 @@ try
 catch (Exception)
 {
 }
+```
 
 Exceptions must be logged or handled properly.
 
@@ -84,25 +117,41 @@ Exceptions must be logged or handled properly.
 
 ## 2.2 Do Not Swallow Exceptions
 
+Severity: HIGH
+
 Exceptions must not be swallowed without logging.
 
 If rethrowing, use:
+
+```
 throw;
+```
 
 Not:
+
+```
 throw ex;
+```
 
 ---
 
 ## 2.3 Use Specific Exceptions
 
+Severity: MEDIUM
+
 Avoid throwing generic Exception.
 
 Incorrect:
+
+```
 throw new Exception("Error");
+```
 
 Correct:
+
+```
 throw new InvalidOperationException("Invalid order state.");
+```
 
 ---
 
@@ -110,30 +159,41 @@ throw new InvalidOperationException("Invalid order state.");
 
 ## 3.1 Validate Method Inputs
 
+Severity: HIGH
+
 Public methods must validate input parameters.
 
 Example:
+
+```
 if (request == null)
     throw new ArgumentNullException(nameof(request));
+```
 
 ---
 
 ## 3.2 Use Null-Coalescing Where Appropriate
 
-Use `??` operator to provide safe defaults where applicable.
+Severity: LOW
+
+Use the `??` operator to provide safe defaults where applicable.
 
 Example:
+
+```
 var name = inputName ?? "Unknown";
+```
 
 ---
 
 ## 3.3 Avoid Unchecked Null Usage
 
-- Public methods must validate input parameters.
-- Use the null-coalescing operator (`??`) to provide safe defaults where appropriate.
-- Do not assume injected dependencies are non-null; validate constructor parameters.
-- Collections (e.g., lists, dictionaries) must be properly instantiated before use to avoid null reference exceptions.
-- Avoid unchecked null usage in variables and properties.
+Severity: HIGH
+
+* Public methods must validate input parameters.
+* Use the null-coalescing operator (`??`) where appropriate.
+* Validate injected dependencies in constructors.
+* Collections must be properly instantiated before use.
 
 ---
 
@@ -141,31 +201,47 @@ var name = inputName ?? "Unknown";
 
 ## 4.1 Do Not Log Sensitive Data
 
+Severity: CRITICAL
+
 Never log:
-- Passwords
-- Tokens
-- Personal identifiable information (PII)
+
+* Passwords
+* Tokens
+* Personal identifiable information (PII)
 
 ---
 
 ## 4.2 Use Structured Logging
 
+Severity: MEDIUM
+
 Use parameterized logging instead of string concatenation.
 
 Incorrect:
+
+```
 logger.LogInformation("User " + userId + " created.");
+```
 
 Correct:
+
+```
 logger.LogInformation("User {UserId} created.", userId);
+```
 
 ---
 
 ## 4.3 Log Exceptions Properly
 
-Always pass exception object to logger.
+Severity: MEDIUM
+
+Always pass the exception object to the logger.
 
 Correct:
+
+```
 logger.LogError(ex, "Order processing failed.");
+```
 
 ---
 
@@ -173,23 +249,121 @@ logger.LogError(ex, "Order processing failed.");
 
 ## 5.1 Controllers Must Be Thin
 
+Severity: HIGH
+
 Controllers should:
-- Validate input
-- Call application layer
-- Return response
+
+* Validate input
+* Call application layer
+* Return response
 
 Controllers must NOT:
-- Contain business logic
-- Access database directly
-- Contain complex conditional logic
+
+* Contain business logic
+* Access databases directly
+* Contain complex conditional logic
 
 ---
 
 # 6. Dependency Injection
 
-- All services must use constructor injection.
-- Do not manually instantiate services inside classes.
-- Avoid static service access.
+Severity: HIGH
+
+Dependency injection must be used for **application services and external dependencies**.
+
+The following types of dependencies must be injected using **constructor injection**:
+
+* Application services
+* Domain services
+* Repository classes
+* Database contexts
+* HTTP clients
+* External API clients
+* Logging services
+* Caching services
+* Messaging clients
+* Configuration providers
+
+Example (Correct):
+
+```csharp
+public class OrderController : ControllerBase
+{
+    private readonly IOrderService _orderService;
+
+    public OrderController(IOrderService orderService)
+    {
+        _orderService = orderService;
+    }
+}
+```
+
+---
+
+## Avoid Manual Instantiation of Services
+
+Services must **not be created using `new` inside controllers or application classes.**
+
+Incorrect:
+
+```csharp
+var orderService = new OrderService();
+```
+
+Services must be resolved via dependency injection instead.
+
+---
+
+## Allowed Inline Object Creation
+
+Creating simple **utility or value objects** directly in code is acceptable.
+
+These objects **do not require dependency injection**.
+
+Examples of allowed inline instantiation:
+
+* `Random`
+* `Guid`
+* `DateTime`
+* `TimeSpan`
+* simple DTOs or value objects
+* collections (`List`, `Dictionary`, etc.)
+
+Example (Allowed):
+
+```csharp
+var random = new Random();
+var id = Guid.NewGuid();
+var now = DateTime.UtcNow;
+```
+
+These are considered **lightweight runtime utilities**, not application dependencies.
+
+---
+
+## Controller Dependency Rule
+
+Controllers should depend only on:
+
+* application services
+* interfaces representing domain operations
+
+Controllers should **not construct business services directly**.
+
+Incorrect:
+
+```csharp
+var service = new OrderService();
+```
+
+Correct:
+
+```csharp
+public OrderController(IOrderService orderService)
+{
+    _orderService = orderService;
+}
+```
 
 ---
 
@@ -197,16 +371,21 @@ Controllers must NOT:
 
 ## 7.1 Business Logic Must Be Tested
 
-Application layer logic must have unit tests.
+Severity: MEDIUM
+
+Application layer logic should have unit tests.
 
 ---
 
 ## 7.2 No External Dependencies in Unit Tests
 
+Severity: HIGH
+
 Unit tests must not:
-- Call databases
-- Call external APIs
-- Depend on environment configuration
+
+* Call databases
+* Call external APIs
+* Depend on environment configuration
 
 Use mocks for dependencies.
 
@@ -216,37 +395,17 @@ Use mocks for dependencies.
 
 ## 8.1 Remove Dead Code
 
+Severity: MEDIUM
+
 Unused methods, variables, and commented-out code must not be committed.
 
 ---
 
 ## 8.2 Avoid Large Methods
 
+Severity: LOW
+
 Methods should be small and focused.
+
 If a method exceeds ~40–50 lines, consider refactoring.
 
----
-
-# 9. Pull Request Expectations
-
-Before merging:
-
-- Code builds successfully
-- No compiler warnings
-- Unit tests pass
-- No silent exception handling
-- Naming conventions followed
-
----
-
-# Goal of This POC
-
-These standards aim to:
-
-- Improve code consistency
-- Reduce runtime errors
-- Prevent common null reference issues
-- Enforce basic architectural discipline
-- Establish a quality baseline
-
-This is a foundational set of rules and may be expanded in future iterations.
