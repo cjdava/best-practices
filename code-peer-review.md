@@ -1,4 +1,4 @@
-# PE IT Engineering Standards (POC)
+# IT Engineering Standards (POC)
 
 Version: 1.1.0
 Scope: IT (.NET Services)
