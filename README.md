@@ -1,26 +1,22 @@
 # best-practices
 
-## IT Engineering Standards (POC)
+## Framework-Based Engineering Standards
 
-This repository contains enforceable engineering standards for IT (.NET Services) as part of the AI-assisted code review proof of concept.
+This repository contains enforceable engineering standards organized by application layer and framework.
 
-The standards prioritize clarity, consistency, maintainability, and runtime safety.
+The current canonical .NET standards live under `backend/dotnet/`.
 
-### Reference Document
+### Repository Layout
 
-- [Engineering Standards and Checklist](code-peer-review.md)
+- `backend/dotnet/` - .NET backend review standards and checklists
+- `frontend/react/` - future React review standards and checklists
+- `backend/python/` - future Python backend review standards and checklists
 
-### Key Features
+### Current Reference Document
 
-- Severity levels for violations (CRITICAL, HIGH, MEDIUM, LOW)
-- Naming conventions for interfaces, classes, methods, and variables
-- Exception handling best practices
-- Null reference safety rules
-- Logging guidelines
-- Controller and dependency injection standards
-- Unit testing requirements
-- Code cleanliness and maintainability
+- [backend/dotnet/engineering-standards.md](backend/dotnet/engineering-standards.md)
 
-### Usage
+### Notes
 
-Use the [code-peer-review.md](code-peer-review.md) document as the rule set for automated and manual code reviews. The AI review pipeline uses these standards to determine compliance and review outcomes.
+- The old top-level `code-peer-review.md` file is kept only as a compatibility shim.
+- New framework packs should use a framework-specific folder and a descriptive standards file name.
