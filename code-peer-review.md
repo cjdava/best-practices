@@ -36,7 +36,7 @@ Correct:
 
 # Deprecated Compatibility Shim
 
-The canonical .NET checklist now lives at [backend/dotnet/engineering-standards.md](backend/dotnet/engineering-standards.md).
+The canonical .NET checklist now lives at [backend/dotnet-standards.md](backend/dotnet-standards.md).
 
 Keep this file only if you need to preserve older links while the repository is being reorganized.
 

@@ -1,22 +1,25 @@
 # best-practices
 
-## Framework-Based Engineering Standards
+## Domain-Based Engineering Standards
 
-This repository contains enforceable engineering standards organized by application layer and framework.
-
-The current canonical .NET standards live under `backend/dotnet/`.
+This repository contains enforceable engineering standards organized by domain and tool.
 
 ### Repository Layout
 
-- `backend/dotnet/` - .NET backend review standards and checklists
-- `frontend/react/` - future React review standards and checklists
-- `backend/python/` - future Python backend review standards and checklists
+- `backend/` - backend-focused standards grouped by tool
+  - `backend/dotnet-standards.md` - .NET backend standards
+  - `backend/python-standards.md` - Python backend standards
+- `qa/` - QA review standards, e.g. Playwright
+- `database/` - database review standards, e.g. MSSQL
 
-### Current Reference Document
+### Current Reference Documents
 
-- [backend/dotnet/engineering-standards.md](backend/dotnet/engineering-standards.md)
+- [backend/dotnet-standards.md](backend/dotnet-standards.md)
+- [backend/python-standards.md](backend/python-standards.md)
+- [qa/playwright-standards.md](qa/playwright-standards.md)
+- [database/mssql-standards.md](database/mssql-standards.md)
 
 ### Notes
 
 - The old top-level `code-peer-review.md` file is kept only as a compatibility shim.
-- New framework packs should use a framework-specific folder and a descriptive standards file name.
+- New domain packs should use a simple, consistent naming convention: `<tool>-standards.md`.
